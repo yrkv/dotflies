@@ -7,10 +7,10 @@ description: "Enforce using .venv/bin/python and forbid modifying Python environ
 
 When working in any Python project:
 
-1. **Always use `.venv/bin/python`**:
-   - Invoke Python exclusively via `.venv/bin/python` (e.g. `.venv/bin/python script.py`, `.venv/bin/python -m pytest`).
-   - Never run bare `python`, `python3`, or system Python.
-   - If `.venv/bin/python` does not exist in the workspace, stop and ask the user rather than falling back to another interpreter or creating a venv.
+1. **Python interpreter selection**:
+   - If `.venv/bin/python` exists in the workspace, invoke Python exclusively via `.venv/bin/python` (never bare `python`, `python3`, or system Python).
+   - If `.venv/bin/python` does not exist, check whether the workspace is a Python project (e.g. has `pyproject.toml`, `uv.lock`, `requirements.txt`, or `setup.py`). If so, stop and ask the user rather than falling back to system Python or creating a venv.
+   - Otherwise (e.g. standalone scripts with no project manifest), falling back to `python3` is fine.
 
 2. **Never modify packages or environments**:
    - Do not run `uv sync`, `uv run`, `uv add`, `uv remove`, `uv lock`, `uv pip`, `uv venv`, `pip install`, `pip uninstall`, or any other environment/package-management command.
