@@ -12,6 +12,7 @@ depends = []
 "config/vim/vimrc" = "~/.config/vim/vimrc"
 "config/niri/config.kdl" = "~/.config/niri/config.kdl"
 "config/alacritty/alacritty.toml" = "~/.config/alacritty/alacritty.toml"
+"config/gemini/" = "~/.gemini/config/"
 
 [default.variables]
 
