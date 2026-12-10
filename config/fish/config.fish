@@ -1,6 +1,7 @@
 set fish_greeting # disable greeting
 
 export UV_PYTHON_PREFERENCE=only-managed
+export UV_NO_SYNC=1
 
 if not contains ~/.local/bin $PATH
   set -gx PATH ~/.local/bin $PATH
