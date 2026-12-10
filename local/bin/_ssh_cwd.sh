@@ -29,7 +29,7 @@ exec /usr/bin/ssh "$@" \
   "export SSH_CWD_SOCKET='$socket';" \
   'cd $HOME;' \
   "cd $SSH_CWD;" \
-  "exec bash -i;"
+  'exec $SHELL -i;'
 
 # Note: an unset SSH_CWD will result in just `cd ;`, which just goes to home.
 

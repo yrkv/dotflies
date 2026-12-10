@@ -1,5 +1,5 @@
 
-set -gx SSH_CWD_TARGETS data antor
+set -gx SSH_CWD_TARGETS data antor fwdesktop fwdesktop-remote
 
 function ssh
   switch $argv[1]
